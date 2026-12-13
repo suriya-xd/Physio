@@ -2,11 +2,10 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { z } from "zod";
 import { createGeminiLlm, DEFAULT_GEMINI_MODEL, LlmOutputError, LlmRefusalError } from "../../src/server/llm/client";
 import { createFakeLlm } from "../../src/server/llm/fake";
-type GenFn = Parameters<typeof createGeminiLlm>[0] extends infer A ? NonNullable<A>["models"]["generateContent"] : never;
 
 const schema = z.object({ a: z.number() });
 const req = { system: "s", messages: [{ role: "user" as const, content: "hi" }], schema };
-const stub = (gen: ReturnType<typeof vi.fn>) => ({ models: { generateContent: gen as unknown as GenFn } });
+const stub = (gen: ReturnType<typeof vi.fn>) => ({ models: { generateContent: gen as never } });
 
 afterEach(() => vi.unstubAllEnvs());
 
