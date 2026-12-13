@@ -68,14 +68,14 @@ export const UNIVERSAL_SLOTS: SlotDef[] = [
   { id: "onset_duration", priority: 1, required: true, question: "When did it start, and how long has it been going on (sudden vs gradual)?" },
   { id: "severity", priority: 2, required: true, question: "How bad is the pain right now on a 0-10 scale (10 = worst imaginable)?" },
   { id: "pain_character", priority: 3, required: true, question: "What does the pain feel like: sharp, dull, aching, burning or cramping?" },
-  { id: "trigger_activity", priority: 4, required: true, question: "What were they doing when it started, and has training or activity recently been new or increased?" },
+  { id: "trigger_activity", priority: 4, required: true, question: "What were you doing when it started, and has your training or activity recently been new or increased?" },
   { id: "stretch_vs_contraction", priority: 6, required: false, question: "Does it hurt more when the muscle is stretched or when it is contracting/working?" },
   { id: "bruising_swelling", priority: 6, required: false, question: "Is there any visible bruising or swelling?" },
   { id: "tightness_cramping", priority: 7, required: false, question: "Does the muscle feel tight or does it cramp or spasm?" },
   { id: "aggravating", priority: 7, required: false, question: "What movements or positions make it worse?" },
   { id: "easing", priority: 8, required: false, question: "What eases it (rest, heat, movement, medication)?" },
-  { id: "activity_level", priority: 8, required: false, question: "How active are they normally, and what sport or work do they do?" },
-  { id: "prior_treatment", priority: 9, required: false, question: "Have they had this before or tried any treatment already?" },
+  { id: "activity_level", priority: 8, required: false, question: "How active are you normally, and what sport or work do you do?" },
+  { id: "prior_treatment", priority: 9, required: false, question: "Have you had this before or tried any treatment already?" },
 ];
 
 function fail(message: string, id?: string): never {

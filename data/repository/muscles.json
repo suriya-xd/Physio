@@ -3,8 +3,8 @@
    "commonPainPatterns":["Aching tightness along the top of the shoulder and side of the neck","Tender knots that refer pain toward the head or base of the skull","Stiffness when turning the head or after long periods at a desk"],
    "typicalCauses":["Prolonged desk or screen posture","Stress and sustained shoulder tension","Carrying heavy bags or overloading with shrugging exercises"],
    "slots":[
-     {"id":"screen_stress","question":"How much time do they spend at a screen or desk, and is it worse during stressful or long sitting periods?","priority":5,"required":true},
-     {"id":"headaches","question":"Do they also get headaches or pain spreading up into the head or down the arm, and any tingling or numbness?","priority":5,"required":false}],
+     {"id":"screen_stress","question":"How much time do you spend at a screen or desk, and is it worse during stressful or long sitting periods?","priority":5,"required":true},
+     {"id":"headaches","question":"Do you also get headaches or pain spreading up into the head or down the arm, and any tingling or numbness?","priority":5,"required":false}],
    "redFlagIds":["cardiac","neuro_neck"],
    "exerciseIds":["upper-trap-stretch","chin-tuck","scapular-retraction","wall-angel","light-dumbbell-shrug","trapezius-ball-release"]},
 
@@ -13,7 +13,7 @@
    "typicalCauses":["Overuse from overhead lifting, throwing or racquet sports","Sudden increase in pressing or lifting load","Direct knock or strain from lifting something awkwardly"],
    "slots":[
      {"id":"arm_raise_pain","question":"Is the pain worse when lifting the arm out to the side or overhead, and at what height does it hurt?","priority":5,"required":true},
-     {"id":"sleeping_on_side","question":"Does it hurt or wake them when lying on that shoulder at night?","priority":5,"required":false}],
+     {"id":"sleeping_on_side","question":"Does it hurt or wake you when lying on that shoulder at night?","priority":5,"required":false}],
    "redFlagIds":[],
    "exerciseIds":["pendulum-swing","cross-body-shoulder-stretch","isometric-shoulder-abduction","scaption-raise","band-external-rotation","scapular-retraction"]},
 
@@ -40,7 +40,7 @@
    "typicalCauses":["Lifting or bending awkwardly","Prolonged sitting or poor posture","Sudden increase in training or gardening or manual work"],
    "slots":[
      {"id":"lifting_or_posture","question":"Did it start with lifting or bending, or is it linked to posture and long periods in one position?","priority":5,"required":true},
-     {"id":"sitting_duration","question":"How long can they sit or stand before it flares up, and does moving around help?","priority":5,"required":false},
+     {"id":"sitting_duration","question":"How long can you sit or stand before it flares up, and does moving around help?","priority":5,"required":false},
      {"id":"leg_symptoms","question":"Is there any pain, numbness or tingling travelling into the buttock or leg?","priority":6,"required":false}],
    "redFlagIds":["cauda_equina"],
    "exerciseIds":["cat-cow","knee-to-chest-stretch","childs-pose-reach","pelvic-tilt","bird-dog","glute-bridge"]},
@@ -159,7 +159,7 @@
    "typicalCauses":["Sprinting, jumping or sudden acceleration","Rapid increase in running or walking distance","Dehydration, fatigue or tight calves"],
    "slots":[
      {"id":"push_off_pain","question":"Does pain come on when pushing off, rising onto the toes, running or jumping?","priority":5,"required":true},
-     {"id":"night_cramps","question":"Do they get cramps at night or after exercise, and is there any swelling in the calf?","priority":5,"required":false}],
+     {"id":"night_cramps","question":"Do you get cramps at night or after exercise, and is there any swelling in the calf?","priority":5,"required":false}],
    "redFlagIds":["complete_tear","dvt","compartment"],
    "exerciseIds":["wall-calf-stretch","bent-knee-soleus-stretch","seated-calf-press","double-leg-heel-raise","single-leg-heel-raise","ankle-alphabet"]},
 

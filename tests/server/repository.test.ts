@@ -135,3 +135,10 @@ describe("repository", () => {
       for (const k of flag.keywords) expect(new RegExp("\\b" + esc(k), "i").test(text), `${k} / ${text}`).toBe(false);
   });
 });
+
+describe("slot question voice", () => {
+  it("is second person (questions can be shown to the user as the fallback)", () => {
+    const all = [...UNIVERSAL_SLOTS, ...repo.muscles.flatMap((m) => m.slots)];
+    for (const s of all) expect(s.question, s.id).not.toMatch(/\b(they|them|their)\b/i);
+  });
+});
