@@ -5,12 +5,15 @@ import type { useConsult } from "../state/useConsult";
 import { ExercisePlanCard } from "./ExercisePlanCard";
 
 export function ChatPanel({ consult }: { consult: ReturnType<typeof useConsult> }) {
-  const { selection, messages, last, status, send, skipToExercises, retry } = consult;
+  const { selection, messages, last, status, errorCode, send, skipToExercises, retry, startOver } = consult;
   const [text, setText] = useState("");
   if (!selection) return null;
 
   const sending = status === "sending";
   const referral = last?.kind === "referral";
+  const planned = last?.kind === "plan" ? last : null;
+  const finished = referral || planned !== null;
+  const cannotContinue = status === "error" && errorCode === "invalid_request";
   const hasUserMessage = messages.some((m) => m.role === "user");
   const lastIndex = messages.length - 1;
 
@@ -26,27 +29,41 @@ export function ChatPanel({ consult }: { consult: ReturnType<typeof useConsult> 
       <h2>{targetLabel(selection)}</h2>
       <ul className="messages">
         {messages.map((m, i) =>
-          referral && i === lastIndex ? null : (
-          <li key={i} className={`msg msg-${m.role}`}>
-            <p>{m.content}</p>
-            {i === lastIndex && m.role === "assistant" && last?.kind === "plan" && (
-              <ExercisePlanCard plan={last.plan} />
-            )}
-          </li>
+          finished && i === lastIndex ? null : (
+            <li key={i} className={`msg msg-${m.role}`}>
+              <p>{m.content}</p>
+            </li>
           ),
         )}
       </ul>
+      {planned && <ExercisePlanCard plan={planned.plan} />}
       {sending && <p role="status">Thinking…</p>}
       {status === "error" && (
         <div role="alert">
-          <p>Something went wrong reaching the assistant.</p>
-          <button type="button" onClick={() => void retry()}>
-            Retry
-          </button>
+          {cannotContinue ? (
+            <>
+              <p>This conversation can't continue. Please start over.</p>
+              <button type="button" onClick={startOver}>
+                Start over
+              </button>
+            </>
+          ) : (
+            <>
+              <p>Something went wrong reaching the assistant.</p>
+              <button type="button" onClick={() => void retry()}>
+                Retry
+              </button>
+            </>
+          )}
         </div>
       )}
       {referral && <div role="alert">{last.message}</div>}
-      {!referral && (
+      {planned && (
+        <button type="button" onClick={startOver}>
+          Start over
+        </button>
+      )}
+      {!finished && (
         <form
           onSubmit={(e) => {
             e.preventDefault();

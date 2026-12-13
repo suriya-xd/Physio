@@ -16,6 +16,7 @@ export function useConsult() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [last, setLast] = useState<ChatResponse | null>(null);
   const [status, setStatus] = useState<Status>("idle");
+  const [errorCode, setErrorCode] = useState<string | null>(null);
 
   // Refs give callbacks the latest values and let us drop stale responses.
   const targetRef = useRef<Pick | null>(null);
@@ -39,6 +40,7 @@ export function useConsult() {
     pendingRef.current = null;
     setMessagesBoth([]);
     setLast(null);
+    setErrorCode(null);
     setStatusBoth("idle");
   };
 
@@ -47,6 +49,7 @@ export function useConsult() {
   const execute = async (req: ChatRequest) => {
     const gen = generation.current;
     pendingRef.current = req;
+    setErrorCode(null);
     setStatusBoth("sending");
     try {
       const response = await postChat(req);
@@ -55,8 +58,9 @@ export function useConsult() {
       setLast(response);
       pendingRef.current = null;
       setStatusBoth("idle");
-    } catch {
+    } catch (err) {
       if (gen !== generation.current) return;
+      setErrorCode(err instanceof Error ? err.message : "ai_unavailable");
       setStatusBoth("error");
     }
   };
@@ -121,6 +125,11 @@ export function useConsult() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const startOver = useCallback(() => {
+    resetConversation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const retry = useCallback(async () => {
     const req = pendingRef.current;
     if (!req || statusRef.current === "sending") return;
@@ -139,8 +148,10 @@ export function useConsult() {
     messages,
     last,
     status,
+    errorCode,
     send,
     skipToExercises,
     retry,
+    startOver,
   };
 }

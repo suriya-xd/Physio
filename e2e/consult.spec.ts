@@ -48,6 +48,9 @@ test("consult from list pick to exercise plan", async ({ page }) => {
   await expect(page.getByText("Standing hamstring stretch")).toBeVisible();
   await expect(page.getByText("Hamstring isometric heel dig")).toBeVisible();
   await expect(page.getByText(DISCLAIMER)).toBeVisible();
+  await expect(input).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Skip to exercises" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Start over" })).toBeVisible();
 });
 
 test("changing the muscle clears the conversation", async ({ page }) => {

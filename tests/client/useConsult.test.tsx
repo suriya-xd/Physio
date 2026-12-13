@@ -105,6 +105,24 @@ describe("useConsult", () => {
     expect(result.current.messages).toHaveLength(2);
   });
 
+  it("keeps the error code and startOver clears conversation but keeps the selection", async () => {
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 400, json: async () => ({ error: "invalid_request" }) });
+    const { result } = renderHook(() => useConsult());
+    act(() => result.current.select({ targetId: "hamstrings", side: "left" }));
+    expect(result.current.errorCode).toBeNull();
+    await act(() => result.current.send("hi"));
+    expect(result.current.status).toBe("error");
+    expect(result.current.errorCode).toBe("invalid_request");
+    act(() => result.current.startOver());
+    expect(result.current.messages).toEqual([]);
+    expect(result.current.last).toBeNull();
+    expect(result.current.status).toBe("idle");
+    expect(result.current.errorCode).toBeNull();
+    expect(result.current.selection).toMatchObject({ targetId: "hamstrings", side: "left" });
+    await act(() => result.current.send("again"));
+    expect(bodies()[1].messages).toEqual([{ role: "user", content: "again" }]);
+  });
+
   it("skipToExercises sets skipQuestions true", async () => {
     const { result } = renderHook(() => useConsult());
     act(() => result.current.select({ targetId: "hamstrings", side: "left" }));

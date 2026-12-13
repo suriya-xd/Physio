@@ -21,6 +21,8 @@ function make(over: Partial<Consult> = {}): Consult {
     send: vi.fn().mockResolvedValue(undefined),
     skipToExercises: vi.fn().mockResolvedValue(undefined),
     retry: vi.fn().mockResolvedValue(undefined),
+    startOver: vi.fn(),
+    errorCode: null,
     ...over,
   };
 }
@@ -103,5 +105,29 @@ describe("ChatPanel", () => {
     expect(screen.getByRole("button", { name: "Skip to exercises" })).toBeDisabled();
     rerender(<ChatPanel consult={make({ status: "sending", messages: [{ role: "user", content: "hi" }] })} />);
     expect(screen.getByText("Thinking…")).toBeInTheDocument();
+  });
+
+  it("plan ends the consultation: card kept, no duplicate bubble, input and skip hidden, Start over works", async () => {
+    const consult = make({
+      messages: [{ role: "user", content: "hurts" }, { role: "assistant", content: plan.message }],
+      last: plan,
+    });
+    render(<ChatPanel consult={consult} />);
+    expect(screen.getByText("Bridge")).toBeInTheDocument();
+    expect(screen.queryByText("Here is your plan")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Describe your pain")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Skip to exercises" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Start over" }));
+    expect(consult.startOver).toHaveBeenCalled();
+  });
+
+  it("invalid_request error offers Start over instead of Retry", async () => {
+    const consult = make({ status: "error", errorCode: "invalid_request", messages: [{ role: "user", content: "hi" }] });
+    render(<ChatPanel consult={consult} />);
+    expect(screen.getByText("This conversation can't continue. Please start over.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Start over" }));
+    expect(consult.startOver).toHaveBeenCalled();
+    expect(consult.retry).not.toHaveBeenCalled();
   });
 });
