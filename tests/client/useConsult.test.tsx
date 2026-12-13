@@ -1,6 +1,7 @@
 import { renderHook, act } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useConsult } from "../../src/client/state/useConsult";
+import { ChatRequestSchema } from "../../src/shared/schemas";
 import { NOT_SELECTABLE_HINT } from "../../src/client/api";
 
 const question = { kind: "question", message: "Where exactly?", askedSlotIds: ["a"] };
@@ -111,7 +112,97 @@ describe("useConsult", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     await act(() => result.current.send("hi"));
     await act(() => result.current.skipToExercises());
-    expect(bodies()[1].skipQuestions).toBe(true);
-    expect(bodies()[1].messages).toHaveLength(2);
+    const body = bodies()[1];
+    expect(body.skipQuestions).toBe(true);
+    expect(body.messages).toHaveLength(3);
+    expect(body.messages[2]).toEqual({
+      role: "user",
+      content: "Please skip the questions and suggest exercises now.",
+    });
+    expect(ChatRequestSchema.safeParse(body).success).toBe(true);
+    expect(result.current.messages[2].role).toBe("user");
+  });
+
+  function deferred() {
+    let resolve!: (v: unknown) => void;
+    let reject!: (e: unknown) => void;
+    const promise = new Promise((res, rej) => {
+      resolve = res;
+      reject = rej;
+    });
+    return { promise, resolve, reject };
+  }
+
+  it("drops a response arriving after select", async () => {
+    const d = deferred();
+    fetchMock.mockReturnValueOnce(d.promise);
+    const { result } = renderHook(() => useConsult());
+    act(() => result.current.select({ targetId: "hamstrings", side: "left" }));
+    let p!: Promise<void>;
+    act(() => {
+      p = result.current.send("hi");
+    });
+    act(() => result.current.select({ targetId: "quadriceps", side: "left" }));
+    await act(async () => {
+      d.resolve(ok(question));
+      await p;
+    });
+    expect(result.current.messages).toEqual([]);
+    expect(result.current.last).toBeNull();
+    expect(result.current.status).toBe("idle");
+  });
+
+  it("drops a response arriving after setBodyType", async () => {
+    const d = deferred();
+    fetchMock.mockReturnValueOnce(d.promise);
+    const { result } = renderHook(() => useConsult());
+    act(() => result.current.select({ targetId: "hamstrings", side: "left" }));
+    let p!: Promise<void>;
+    act(() => {
+      p = result.current.send("hi");
+    });
+    act(() => result.current.setBodyType("female"));
+    await act(async () => {
+      d.resolve(ok(question));
+      await p;
+    });
+    expect(result.current.messages).toEqual([]);
+    expect(result.current.last).toBeNull();
+  });
+
+  it("drops a late error after a reset", async () => {
+    const d = deferred();
+    fetchMock.mockReturnValueOnce(d.promise);
+    const { result } = renderHook(() => useConsult());
+    act(() => result.current.select({ targetId: "hamstrings", side: "left" }));
+    let p!: Promise<void>;
+    act(() => {
+      p = result.current.send("hi");
+    });
+    act(() => result.current.select({ targetId: "quadriceps", side: "left" }));
+    await act(async () => {
+      d.reject(new Error("boom"));
+      await p;
+    });
+    expect(result.current.status).toBe("idle");
+    expect(result.current.messages).toEqual([]);
+  });
+
+  it("ignores send while a request is in flight", async () => {
+    const d = deferred();
+    fetchMock.mockReturnValueOnce(d.promise);
+    const { result } = renderHook(() => useConsult());
+    act(() => result.current.select({ targetId: "hamstrings", side: "left" }));
+    let p!: Promise<void>;
+    act(() => {
+      p = result.current.send("first");
+    });
+    await act(() => result.current.send("second"));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      d.resolve(ok(question));
+      await p;
+    });
+    expect(result.current.messages).toHaveLength(2);
   });
 });

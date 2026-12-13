@@ -4,6 +4,7 @@ import type { TargetId, Vec3 } from "../../shared/targets";
 import type { PickEvent } from "../scene/BodyViewer";
 import { NOT_SELECTABLE_HINT, postChat } from "../api";
 
+const SKIP_MESSAGE = "Please skip the questions and suggest exercises now.";
 type Status = "idle" | "sending" | "error";
 type Pick = { targetId: TargetId; side: Side };
 
@@ -110,9 +111,11 @@ export function useConsult() {
     const t = targetRef.current;
     if (!t || statusRef.current === "sending") return;
     if (!messagesRef.current.some((m) => m.role === "user")) return;
+    const next: ChatMessage[] = [...messagesRef.current, { role: "user", content: SKIP_MESSAGE }];
+    setMessagesBoth(next);
     await execute({
       selection: { ...t, bodyType: bodyTypeRef.current },
-      messages: messagesRef.current,
+      messages: next,
       skipQuestions: true,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
