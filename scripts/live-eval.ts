@@ -2,7 +2,7 @@ import "dotenv/config";
 import { pathToFileURL } from "node:url";
 import { runTurn } from "../src/server/engine";
 import { createGeminiLlm, type LlmClient } from "../src/server/llm/client";
-import { SCENARIOS, checkScenario, type Scenario } from "./scenarios";
+import { SCENARIOS, checkScenario, scenarioMessages, type Scenario } from "./scenarios";
 
 export interface ScenarioResult {
   name: string;
@@ -25,7 +25,8 @@ export async function runEval(
       try {
         const response = await runTurn(llm, {
           selection: scenario.selection,
-          messages: [{ role: "user", content: scenario.firstMessage }],
+          messages: scenarioMessages(scenario),
+          ...(scenario.skipQuestions ? { skipQuestions: true } : {}),
         });
         verdict = checkScenario(scenario, response);
       } catch (err) {
