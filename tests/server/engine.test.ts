@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createFakeLlm } from "../../src/server/llm/fake";
 import { LlmRefusalError } from "../../src/server/llm/client";
-import { runTurn, REFERRAL_MESSAGE, DEFAULT_STOP_IF } from "../../src/server/engine";
+import { runTurn, REFERRAL_MESSAGE, DEFAULT_STOP_IF, DEFAULT_PLAN_SUMMARY } from "../../src/server/engine";
 import { getSlotsForTarget, getExercisesForTarget, getRedFlagsForTarget } from "../../src/server/knowledge/repository";
 import type { ChatMessage, ChatRequest } from "../../src/shared/types";
 import type { TargetId } from "../../src/shared/targets";
@@ -92,5 +92,27 @@ describe("runTurn", () => {
     const res = await runTurn(llm, req("hamstrings", ["hi"], { skipQuestions: true }));
     if (res.kind !== "plan") throw new Error("expected plan");
     expect(res.plan.stopIf).toEqual(DEFAULT_STOP_IF);
+    expect(DEFAULT_STOP_IF[0]).toBe("Pain becomes sharp or rises noticeably above your usual level during or after an exercise");
+  });
+
+  it("blank plan summary falls back to the default summary", async () => {
+    const all = getSlotsForTarget("hamstrings").filter((s) => s.required).map((s) => ({ id: s.id, value: "x" }));
+    const plan = { ...validPlanFor("hamstrings"), summary: "   " };
+    const res = await runTurn(createFakeLlm([{ slots: all, redFlagIds: [] }, plan]), req("hamstrings", ["story"]));
+    expect(res.kind).toBe("plan");
+    expect(res.message).toBe(DEFAULT_PLAN_SUMMARY);
+    expect(DEFAULT_PLAN_SUMMARY).toBe("Here are some gentle exercises to start with for this muscle.");
+  });
+
+  it("caps plan and question messages at MAX_MESSAGE_CHARS", async () => {
+    const all = getSlotsForTarget("hamstrings").filter((s) => s.required).map((s) => ({ id: s.id, value: "x" }));
+    const plan = { ...validPlanFor("hamstrings"), summary: "a".repeat(5000) };
+    const p = await runTurn(createFakeLlm([{ slots: all, redFlagIds: [] }, plan]), req("hamstrings", ["story"]));
+    expect(p.message).toHaveLength(2000);
+    expect(p.message.endsWith("…")).toBe(true);
+    const q = await runTurn(createFakeLlm([nothing, { message: "b".repeat(5000) }]), req("calf", ["hi"]));
+    expect(q.kind).toBe("question");
+    expect(q.message).toHaveLength(2000);
+    expect(q.message.endsWith("…")).toBe(true);
   });
 });
