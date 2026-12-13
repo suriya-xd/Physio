@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { TARGET_IDS } from "./targets";
+import { TARGET_IDS, type TargetId } from "./targets";
 
 export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_MESSAGES = 40;
 
 const SelectionSchema = z.object({
-  targetId: z.enum(TARGET_IDS as [string, ...string[]]),
+  targetId: z.enum(TARGET_IDS as [TargetId, ...TargetId[]]),
   side: z.enum(["left", "right", "both", "center"]),
   bodyType: z.enum(["male", "female"]),
 });

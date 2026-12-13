@@ -1,0 +1,174 @@
+[
+  {"id":"upper_trapezius","kind":"muscle","name":"Upper trapezius",
+   "commonPainPatterns":["Aching tightness along the top of the shoulder and side of the neck","Tender knots that refer pain toward the head or base of the skull","Stiffness when turning the head or after long periods at a desk"],
+   "typicalCauses":["Prolonged desk or screen posture","Stress and sustained shoulder tension","Carrying heavy bags or overloading with shrugging exercises"],
+   "slots":[
+     {"id":"screen_stress","question":"How much time do they spend at a screen or desk, and is it worse during stressful or long sitting periods?","priority":5,"required":true},
+     {"id":"headaches","question":"Do they also get headaches or pain spreading up into the head or down the arm, and any tingling or numbness?","priority":5,"required":false}],
+   "redFlagIds":["cardiac","neuro_neck"],
+   "exerciseIds":["upper-trap-stretch","chin-tuck","scapular-retraction","wall-angel","light-dumbbell-shrug","trapezius-ball-release"]},
+
+  {"id":"deltoid","kind":"muscle","name":"Deltoid",
+   "commonPainPatterns":["Aching or sharp pain on the outer shoulder when lifting the arm","Pain with reaching overhead or out to the side","Night discomfort when lying on the sore shoulder"],
+   "typicalCauses":["Overuse from overhead lifting, throwing or racquet sports","Sudden increase in pressing or lifting load","Direct knock or strain from lifting something awkwardly"],
+   "slots":[
+     {"id":"arm_raise_pain","question":"Is the pain worse when lifting the arm out to the side or overhead, and at what height does it hurt?","priority":5,"required":true},
+     {"id":"sleeping_on_side","question":"Does it hurt or wake them when lying on that shoulder at night?","priority":5,"required":false}],
+   "redFlagIds":[],
+   "exerciseIds":["pendulum-swing","cross-body-shoulder-stretch","isometric-shoulder-abduction","scaption-raise","band-external-rotation","scapular-retraction"]},
+
+  {"id":"pectoralis_major","kind":"muscle","name":"Pectoralis major",
+   "commonPainPatterns":["Pain across the chest wall or front of the shoulder when pressing or pushing","Tenderness near the armpit or where the muscle joins the upper arm","Tightness when reaching the arm across or behind the body"],
+   "typicalCauses":["Heavy bench pressing or push-up volume","Sudden forceful stretching or pushing","Overuse from repetitive pushing or throwing"],
+   "slots":[
+     {"id":"pressing_pain","question":"Is the pain triggered by pressing or pushing movements (bench press, push-ups) or reaching the arm across the body?","priority":5,"required":true},
+     {"id":"chest_bruising_location","question":"Is the pain closer to the breastbone, the armpit or the front of the shoulder, and is there any bruising?","priority":5,"required":false}],
+   "redFlagIds":["complete_tear","cardiac"],
+   "exerciseIds":["doorway-pec-stretch","isometric-chest-press","wall-push-up","incline-push-up","pendulum-swing","wall-angel"]},
+
+  {"id":"latissimus_dorsi","kind":"muscle","name":"Latissimus dorsi",
+   "commonPainPatterns":["Pain along the side of the back or under the armpit when reaching overhead or pulling","Tightness down the side of the ribcage","Pain with pull-ups, rowing or swimming strokes"],
+   "typicalCauses":["Pulling exercises such as pull-ups, rows or rowing machines","Overhead throwing or swimming","Sudden twisting or reaching with load"],
+   "slots":[
+     {"id":"pulling_overhead_pain","question":"Is the pain worse when pulling (pull-ups, rows) or reaching overhead?","priority":5,"required":true},
+     {"id":"breathing_pain","question":"Does it hurt when taking a deep breath or coughing?","priority":5,"required":false}],
+   "redFlagIds":["cardiac"],
+   "exerciseIds":["standing-lat-stretch","childs-pose-reach","isometric-lat-press","band-seated-row","band-pulldown","scapular-retraction"]},
+
+  {"id":"erector_spinae","kind":"muscle","name":"Erector spinae",
+   "commonPainPatterns":["Aching or tight band of pain either side of the spine, usually the lower back","Stiffness on waking or after sitting, easing with gentle movement","Sudden catching pain when bending or lifting"],
+   "typicalCauses":["Lifting or bending awkwardly","Prolonged sitting or poor posture","Sudden increase in training or gardening or manual work"],
+   "slots":[
+     {"id":"lifting_or_posture","question":"Did it start with lifting or bending, or is it linked to posture and long periods in one position?","priority":5,"required":true},
+     {"id":"sitting_duration","question":"How long can they sit or stand before it flares up, and does moving around help?","priority":5,"required":false},
+     {"id":"leg_symptoms","question":"Is there any pain, numbness or tingling travelling into the buttock or leg?","priority":6,"required":false}],
+   "redFlagIds":["cauda_equina"],
+   "exerciseIds":["cat-cow","knee-to-chest-stretch","childs-pose-reach","pelvic-tilt","bird-dog","glute-bridge"]},
+
+  {"id":"biceps_brachii","kind":"muscle","name":"Biceps brachii",
+   "commonPainPatterns":["Pain at the front of the upper arm when lifting or bending the elbow against load","Tenderness at the front of the shoulder or near the elbow crease","Tightness when straightening the arm fully"],
+   "typicalCauses":["Heavy curling, pulling or lifting","Sudden load with the elbow bent (catching a heavy object)","Overuse from repetitive lifting or carrying"],
+   "slots":[
+     {"id":"lifting_curl_pain","question":"Is the pain triggered by lifting, curling or carrying, and was there a sudden moment of heavy load?","priority":5,"required":true},
+     {"id":"pain_location_along_muscle","question":"Is the pain nearer the shoulder, mid-arm or the elbow?","priority":5,"required":false}],
+   "redFlagIds":["complete_tear"],
+   "exerciseIds":["biceps-wall-stretch","isometric-elbow-flexion","biceps-curl","hammer-curl","band-seated-row"]},
+
+  {"id":"triceps_brachii","kind":"muscle","name":"Triceps brachii",
+   "commonPainPatterns":["Pain at the back of the upper arm when pushing or straightening the elbow","Tightness behind the arm when reaching overhead","Aching just above the point of the elbow"],
+   "typicalCauses":["Pressing, dips or push-ups with heavy volume","Overhead throwing or racquet sports","Sudden forceful elbow extension"],
+   "slots":[
+     {"id":"pushing_overhead_pain","question":"Does pushing, dipping or reaching overhead bring the pain on?","priority":5,"required":true},
+     {"id":"elbow_location","question":"Is it mid-arm or near the point of the elbow, and is there any clicking or swelling at the elbow?","priority":5,"required":false}],
+   "redFlagIds":[],
+   "exerciseIds":["overhead-triceps-stretch","isometric-elbow-extension","band-triceps-pushdown","triceps-kickback","wall-push-up"]},
+
+  {"id":"forearm_flexors","kind":"muscle","name":"Forearm flexors",
+   "commonPainPatterns":["Aching on the palm side of the forearm, often toward the inner elbow","Pain with gripping or curling the wrist","Tightness after repetitive gripping or tool use"],
+   "typicalCauses":["Repetitive gripping, climbing or racquet sports","Heavy lifting with a strong grip","Sudden increase in manual work or training"],
+   "slots":[
+     {"id":"wrist_flexion_grip","question":"Does gripping, lifting or curling the wrist toward the palm trigger the pain?","priority":5,"required":true},
+     {"id":"inner_elbow_or_numbness","question":"Is the pain near the inner elbow, and is there any tingling or numbness in the fingers?","priority":5,"required":false}],
+   "redFlagIds":[],
+   "exerciseIds":["wrist-flexor-stretch","isometric-wrist-flexion","wrist-curl","soft-ball-squeeze","forearm-self-massage"]},
+
+  {"id":"forearm_extensors","kind":"muscle","name":"Forearm extensors",
+   "commonPainPatterns":["Aching on the back of the forearm, often toward the outer elbow","Pain when gripping, lifting the wrist or typing","Tenderness along the top of the forearm"],
+   "typicalCauses":["Prolonged typing or mouse use","Racquet sports and repetitive gripping","Sudden increase in manual work or training"],
+   "slots":[
+     {"id":"grip_typing","question":"Does gripping, typing or lifting the wrist backward bring on the pain?","priority":5,"required":true},
+     {"id":"outer_elbow_or_numbness","question":"Is the pain near the outer elbow, and is there any tingling or numbness in the fingers?","priority":5,"required":false}],
+   "redFlagIds":[],
+   "exerciseIds":["wrist-extensor-stretch","isometric-wrist-extension","reverse-wrist-curl","soft-ball-squeeze","forearm-self-massage","hammer-curl"]},
+
+  {"id":"rectus_abdominis","kind":"muscle","name":"Rectus abdominis",
+   "commonPainPatterns":["Pain at the front of the abdomen with sit-ups, coughing or sneezing","Soreness along the centre of the stomach muscles","Tightness when leaning backward"],
+   "typicalCauses":["Intense core training or new sit-up volume","Sudden twisting or heavy lifting","Repetitive coughing or straining"],
+   "slots":[
+     {"id":"core_loading_pain","question":"Is the pain triggered by sit-ups, lifting or getting out of bed, and where exactly along the belly is it?","priority":5,"required":true},
+     {"id":"cough_laugh_pain","question":"Does coughing, sneezing or laughing make it worse, and is there any visible lump when straining?","priority":5,"required":false}],
+   "redFlagIds":["non_msk_abdomen"],
+   "exerciseIds":["abdominal-bracing","pelvic-tilt","prone-on-elbows-stretch","dead-bug","forearm-plank","cat-cow"]},
+
+  {"id":"obliques","kind":"muscle","name":"Obliques",
+   "commonPainPatterns":["Pain along the side of the trunk with twisting or side-bending","Sharp catch when coughing, sneezing or deep breathing","Soreness under the lower ribs"],
+   "typicalCauses":["Rotational sports such as golf, tennis or cricket","Sudden twisting under load","Heavy core training or coughing"],
+   "slots":[
+     {"id":"twist_cough_pain","question":"Does twisting, side-bending, coughing or deep breathing bring on the pain?","priority":5,"required":true},
+     {"id":"rotation_activity","question":"Did it start with a rotational activity or sport?","priority":5,"required":false}],
+   "redFlagIds":["non_msk_abdomen"],
+   "exerciseIds":["standing-side-bend-stretch","supine-knee-roll","abdominal-bracing","knee-side-plank","dead-bug","pallof-press"]},
+
+  {"id":"gluteus_maximus","kind":"muscle","name":"Gluteus maximus",
+   "commonPainPatterns":["Deep ache in the buttock, especially when rising from a chair or climbing stairs","Tenderness over the sit bone or buttock after prolonged sitting","Pain when pushing off or extending the hip"],
+   "typicalCauses":["Hill running, stairs or heavy squats and deadlifts","Prolonged sitting on hard surfaces","Sudden increase in hip-extension training"],
+   "slots":[
+     {"id":"stairs_hills_pain","question":"Is the pain worse on stairs, hills, standing up from a chair or squatting?","priority":5,"required":true},
+     {"id":"sitting_pain_sitbone","question":"Does sitting for a long time bring it on, and is the pain near the sit bone or deeper in the buttock?","priority":5,"required":false},
+     {"id":"leg_symptoms","question":"Is there any pain, numbness or tingling going down the back of the leg?","priority":6,"required":false}],
+   "redFlagIds":["cauda_equina"],
+   "exerciseIds":["glute-isometric-squeeze","figure-four-stretch","knee-to-chest-stretch","glute-bridge","clamshell","single-leg-bridge"]},
+
+  {"id":"gluteus_medius","kind":"muscle","name":"Gluteus medius",
+   "commonPainPatterns":["Ache on the outer side of the hip or upper buttock","Pain when standing on one leg or walking long distances","Tenderness when lying on the sore side"],
+   "typicalCauses":["Running or walking volume increases","Weak hip stabilisers with prolonged single-leg loading","Prolonged standing or poor pelvic control"],
+   "slots":[
+     {"id":"single_leg_stance_pain","question":"Is the pain worse when standing on one leg, walking or running, or climbing stairs?","priority":5,"required":true},
+     {"id":"side_lying_pain","question":"Is it painful to lie on that hip at night, and is it tender when pressed on the outer hip?","priority":5,"required":false}],
+   "redFlagIds":[],
+   "exerciseIds":["clamshell","isometric-hip-abduction","side-lying-leg-raise","figure-four-stretch","knee-side-plank","lateral-band-walk"]},
+
+  {"id":"hip_flexors","kind":"muscle","name":"Hip flexors",
+   "commonPainPatterns":["Pain at the front of the hip or top of the thigh when lifting the knee","Tightness at the front of the hip after prolonged sitting","Pinching or catching in the groin crease when kicking or sprinting"],
+   "typicalCauses":["Kicking, sprinting or high-knee drills","Prolonged sitting with shortened hip flexors","Sudden increase in running or core training"],
+   "slots":[
+     {"id":"lifting_knee_pain","question":"Does lifting the knee (stairs, marching, kicking, getting out of a car) bring on the pain?","priority":5,"required":true},
+     {"id":"front_hip_pinch","question":"Is there a pinching or catching feeling at the front of the hip, or does sitting for long make it worse?","priority":5,"required":false}],
+   "redFlagIds":[],
+   "exerciseIds":["kneeling-hip-flexor-stretch","isometric-hip-flexor-press","standing-march","straight-leg-raise","glute-bridge"]},
+
+  {"id":"quadriceps","kind":"muscle","name":"Quadriceps",
+   "commonPainPatterns":["Pain at the front of the thigh when kicking, sprinting or squatting","Tightness or ache above the knee after training","Soreness when going down stairs"],
+   "typicalCauses":["Kicking or sprinting","Heavy squatting or lunging","Sudden increase in running or hill training"],
+   "slots":[
+     {"id":"kick_sprint_pain","question":"Did it start while kicking, sprinting or accelerating, and was there a sudden moment of pain?","priority":5,"required":true},
+     {"id":"stairs_squat_pain","question":"Is the pain worse going down stairs, squatting or rising from a chair?","priority":5,"required":false}],
+   "redFlagIds":["complete_tear"],
+   "exerciseIds":["standing-quad-stretch","quad-set","straight-leg-raise","chair-squat","kneeling-hip-flexor-stretch","standing-march"]},
+
+  {"id":"hamstrings","kind":"muscle","name":"Hamstrings",
+   "commonPainPatterns":["Sudden sharp pain at the back of the thigh during sprinting or stretching","Tightness or ache behind the thigh","Pain when sitting on hard surfaces or bending forward"],
+   "typicalCauses":["Sprinting or kicking","Overstretching or sudden acceleration","Insufficient warm-up or rapid increase in training"],
+   "slots":[
+     {"id":"sprint_kick_onset","question":"Did it start suddenly while sprinting, kicking or stretching, or did it build up gradually?","priority":5,"required":true},
+     {"id":"sitting_pain","question":"Is it painful to sit for long, especially on hard seats, and where along the thigh is the pain (buttock, mid-thigh, behind the knee)?","priority":5,"required":false}],
+   "redFlagIds":["complete_tear"],
+   "exerciseIds":["hamstring-isometric-heel-dig","standing-hamstring-stretch","glute-bridge","assisted-nordic-curl","supine-hamstring-strap-stretch","single-leg-bridge"]},
+
+  {"id":"adductors","kind":"muscle","name":"Adductors",
+   "commonPainPatterns":["Pain in the inner thigh or groin when running or changing direction","Tightness along the inside of the thigh","Pain when squeezing the legs together or kicking sideways"],
+   "typicalCauses":["Football, hockey or other sports with cutting and kicking","Sudden sideways lunges or overstretching","Rapid increase in training load"],
+   "slots":[
+     {"id":"change_of_direction","question":"Is the pain triggered by sprinting, kicking or sudden changes of direction?","priority":5,"required":true},
+     {"id":"squeeze_legs_together_pain","question":"Does squeezing the legs together or getting out of a car bring on pain, and is it in the groin or higher in the thigh?","priority":5,"required":false}],
+   "redFlagIds":[],
+   "exerciseIds":["seated-butterfly-stretch","kneeling-adductor-rock","pillow-squeeze","side-lying-hip-adduction","short-lever-copenhagen"]},
+
+  {"id":"calf","kind":"muscle","name":"Calf",
+   "commonPainPatterns":["Sudden tightness or sharp pain in the back of the lower leg when pushing off","Tight, aching calf after running","Cramping that can wake you at night"],
+   "typicalCauses":["Sprinting, jumping or sudden acceleration","Rapid increase in running or walking distance","Dehydration, fatigue or tight calves"],
+   "slots":[
+     {"id":"push_off_pain","question":"Does pain come on when pushing off, rising onto the toes, running or jumping?","priority":5,"required":true},
+     {"id":"night_cramps","question":"Do they get cramps at night or after exercise, and is there any swelling in the calf?","priority":5,"required":false}],
+   "redFlagIds":["complete_tear","dvt","compartment"],
+   "exerciseIds":["wall-calf-stretch","bent-knee-soleus-stretch","seated-calf-press","double-leg-heel-raise","single-leg-heel-raise","ankle-alphabet"]},
+
+  {"id":"tibialis_anterior","kind":"muscle","name":"Tibialis anterior",
+   "commonPainPatterns":["Aching along the front of the shin, especially during or after running","Pain when pulling the foot up toward the shin","Tenderness along the outer edge of the shin bone"],
+   "typicalCauses":["Sudden increase in running or walking, especially downhill","Hard surfaces or worn footwear","Weak or fatigued shin muscles"],
+   "slots":[
+     {"id":"shin_running_pain","question":"Is the pain triggered by running, walking downhill or pulling the toes up, and does it ease with rest?","priority":5,"required":true},
+     {"id":"foot_numbness_weakness","question":"Is there any numbness, tingling or weakness in the foot or toes, such as the foot slapping down when walking?","priority":5,"required":false}],
+   "redFlagIds":["compartment"],
+   "exerciseIds":["seated-shin-stretch","isometric-dorsiflexion","standing-toe-raise","band-dorsiflexion","ankle-alphabet"]}
+]
