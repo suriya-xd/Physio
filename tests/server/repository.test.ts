@@ -123,4 +123,15 @@ describe("repository", () => {
     );
     expect(() => loadRepository({ ...rawRepo, muscles: clash })).toThrow(/severity/);
   });
+  it("night_pain keywords do not match ordinary night-time answers to muscle slots", () => {
+    const flag = repo.redFlags.find((f) => f.id === "night_pain")!;
+    const esc = (k: string) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const samples = [
+      "it wakes me at night when I lie on it",
+      "I get cramps at night",
+      "pain at night when I roll onto that side",
+    ];
+    for (const text of samples)
+      for (const k of flag.keywords) expect(new RegExp("\\b" + esc(k), "i").test(text), `${k} / ${text}`).toBe(false);
+  });
 });

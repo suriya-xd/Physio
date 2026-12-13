@@ -4,7 +4,7 @@
   { "id": "major_trauma", "label": "Significant trauma (accident, hard fall or direct blow) or unable to bear weight", "appliesTo": "all",
     "keywords": ["car accident", "car crash", "road accident", "fell from", "fall from a height", "fell off a", "hit by a", "heard a crack", "can't put weight", "cannot put weight", "can't bear weight", "cannot bear weight"] },
   { "id": "night_pain", "label": "Constant pain that is not relieved by rest or wakes you at night", "appliesTo": "all",
-    "keywords": ["constant pain", "pain at night", "wakes me up at night", "wakes me at night", "keeps me awake at night", "not relieved by rest", "doesn't ease with rest", "even at rest"] },
+    "keywords": ["constant pain", "pain is constant", "not relieved by rest", "doesn't ease with rest", "does not ease with rest", "even at rest", "no position helps"] },
   { "id": "progressive_weakness", "label": "Weakness or numbness that is getting worse or spreading", "appliesTo": "all",
     "keywords": ["getting weaker", "progressively weaker", "growing weaker", "losing strength", "weakness is spreading", "numbness is spreading", "numbness spreading"] },
   { "id": "rhabdo", "label": "Dark urine after exertion (possible severe muscle breakdown)", "appliesTo": "all",
