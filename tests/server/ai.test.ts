@@ -27,6 +27,11 @@ describe("extractContext", () => {
     expect(r.redFlagIds).toEqual([flag]);
     expect(llm.calls[0].messages.length).toBeGreaterThan(0);
   });
+  it("caps stored slot values at 300 chars", async () => {
+    const llm = createFakeLlm([{ slots: [{ id: "severity", value: "x".repeat(1000) }], redFlagIds: [] }]);
+    const r = await extractContext(llm, sel, []);
+    expect(r.filled.severity).toHaveLength(300);
+  });
 });
 
 describe("phraseQuestions", () => {
@@ -91,5 +96,16 @@ describe("generatePlan", () => {
     expect(llm.calls[0].system).toContain("early");
     expect(llm.calls[0].system).toContain(ex.avoidIf[0]);
     expect(llm.calls[0].system).toContain("severity");
+  });
+
+  it("plan prompt delimits patient data as untrusted and forbids unlisted exercises", async () => {
+    const llm = createFakeLlm([planOf([])]);
+    await generatePlan(llm, sel, { severity: "8/10" }, []);
+    const sys = llm.calls[0].system;
+    expect(sys).toMatch(/untrusted/i);
+    expect(sys).toContain("BEGIN PATIENT-REPORTED DATA");
+    expect(sys).toContain("END PATIENT-REPORTED DATA");
+    expect(sys).toMatch(/not in the listed exercises/i);
+    expect(sys.indexOf("BEGIN PATIENT-REPORTED DATA")).toBeLessThan(sys.indexOf("severity: 8/10"));
   });
 });

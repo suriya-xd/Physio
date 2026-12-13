@@ -10,6 +10,8 @@ const ExtractSchema = z.object({
   redFlagIds: z.array(z.string()),
 });
 
+const MAX_SLOT_VALUE_CHARS = 300;
+
 export async function extractContext(
   llm: LlmClient,
   sel: Selection,
@@ -35,7 +37,7 @@ export async function extractContext(
   const flagIds = new Set(flags.map((f) => f.id));
   const filled: FilledSlots = {};
   for (const { id, value } of out.slots) {
-    const v = value.trim();
+    const v = value.trim().slice(0, MAX_SLOT_VALUE_CHARS);
     if (slotIds.has(id) && v) filled[id] = v;
   }
   const redFlagIds = [...new Set(out.redFlagIds.filter((id) => flagIds.has(id)))];
