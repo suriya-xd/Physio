@@ -39,7 +39,7 @@
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^4.7.0",
     "concurrently": "^9.2.5",
-    "jsdom": "^27.0.1",
+    "jsdom": "^26.1.0",
     "supertest": "^7.3.2",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
