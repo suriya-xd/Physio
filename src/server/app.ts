@@ -20,7 +20,7 @@ export function createApp(llm: LlmClient): express.Express {
     try {
       res.json(await runTurn(llm, parsed.data));
     } catch (err) {
-      console.error("chat failed:", err);
+      console.error("chat failed:", (err as Error)?.name ?? "UnknownError", "status 502");
       res.status(502).json({ error: "ai_unavailable" });
     }
   });
@@ -32,7 +32,7 @@ export function createApp(llm: LlmClient): express.Express {
       res.status(400).json({ error: "invalid_request" });
       return;
     }
-    console.error("unhandled error:", err);
+    console.error("unhandled error:", (err as Error)?.name ?? "UnknownError", "status 502");
     res.status(502).json({ error: "ai_unavailable" });
   });
 

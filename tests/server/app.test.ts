@@ -46,10 +46,15 @@ describe("HTTP API", () => {
 
   it("502 on LLM failure", async () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-    const res = await request(createApp(createFakeLlm([new LlmOutputError("bad")]))).post("/api/chat").send(body());
+    const res = await request(createApp(createFakeLlm([new LlmOutputError("bad patient health text")]))).post("/api/chat").send(body());
     expect(res.status).toBe(502);
     expect(res.body).toEqual({ error: "ai_unavailable" });
     expect(spy).toHaveBeenCalled();
+    for (const arg of spy.mock.calls.flat()) {
+      expect(typeof arg).toBe("string");
+      expect(arg).not.toContain("patient health text");
+    }
+    expect(spy.mock.calls.flat().join(" ")).toContain("LlmOutputError");
     spy.mockRestore();
   });
 
