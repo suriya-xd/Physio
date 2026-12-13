@@ -5,6 +5,10 @@ import { ChatPanel } from "./components/ChatPanel";
 import { Disclaimer } from "./components/Disclaimer";
 import { useConsult } from "./state/useConsult";
 
+// Dev-only: append ?debugAnchors to the URL to show every muscle's click point on the model.
+const debugAnchors =
+  import.meta.env.DEV && new URLSearchParams(window.location.search).has("debugAnchors");
+
 export function App() {
   const consult = useConsult();
   const { bodyType, setBodyType, selection, select, pick, marker, pickHint } = consult;
@@ -29,7 +33,7 @@ export function App() {
       </header>
       <main className="app-main">
         <section className="viewer" aria-label="3D body">
-          <BodyViewer bodyType={bodyType} marker={marker} onPick={pick} />
+          <BodyViewer bodyType={bodyType} marker={marker} onPick={pick} debugAnchors={debugAnchors} />
         </section>
         <section className="panel">
           {selection ? (

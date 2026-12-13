@@ -77,3 +77,4 @@ button { min-height: 44px; }
   .app-footer { position: sticky; bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.viewer-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #4a5a57; pointer-events: none; }

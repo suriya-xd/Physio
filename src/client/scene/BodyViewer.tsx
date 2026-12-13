@@ -1,6 +1,6 @@
 import { Component, Suspense, useMemo, useRef, type ReactNode } from "react";
 import { Canvas, type ThreeEvent } from "@react-three/fiber";
-import { Html, OrbitControls, useGLTF } from "@react-three/drei";
+import { Html, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
 import { Box3, Vector3 } from "three";
 import {
   TARGETS,
@@ -109,6 +109,16 @@ function DebugAnchors({ bodyType }: { bodyType: BodyType }) {
   );
 }
 
+// Shown outside the Canvas: a drei <Html> Suspense fallback inside it throws on unmount under React 19.
+function ModelLoading() {
+  const { active } = useProgress();
+  return active ? (
+    <p className="viewer-loading" role="status">
+      Loading body model…
+    </p>
+  ) : null;
+}
+
 class ModelErrorBoundary extends Component<
   { children: ReactNode },
   { failed: boolean }
@@ -135,8 +145,7 @@ export function BodyViewer({ bodyType, marker, onPick, debugAnchors }: Props) {
       <Canvas camera={{ position: [0, 1.1, 3], fov: 35 }}>
         <ambientLight intensity={0.8} />
         <directionalLight position={[2, 4, 3]} intensity={1.2} />
-        {/* Canvas has its own reconciler, so the Suspense fallback must be a three/drei node. */}
-        <Suspense fallback={<Html center>Loading body model…</Html>}>
+        <Suspense fallback={null}>
           <Model bodyType={bodyType} onPick={onPick} />
         </Suspense>
         {marker && (
@@ -153,6 +162,7 @@ export function BodyViewer({ bodyType, marker, onPick, debugAnchors }: Props) {
           enablePan={false}
         />
       </Canvas>
+      <ModelLoading />
     </ModelErrorBoundary>
   );
 }
