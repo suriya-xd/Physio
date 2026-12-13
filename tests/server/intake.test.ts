@@ -74,4 +74,16 @@ describe("detectRedFlagKeywords", () => {
     const order = getRedFlagsForTarget("calf").map(f => f.id);
     expect(ids).toEqual([...ids].sort((a, b) => order.indexOf(a) - order.indexOf(b)));
   });
+
+  it("bare 'saddle' (bike saddle) is not cauda equina", () => {
+    expect(detectRedFlagKeywords("gluteus_maximus", ["it hurts on the bike saddle"]).map((f) => f.id)).not.toContain("cauda_equina");
+    expect(detectRedFlagKeywords("gluteus_maximus", ["numb in the saddle area"]).map((f) => f.id)).toContain("cauda_equina");
+  });
+  it("'blood pressure' is not an abdominal red flag, 'blood in' is", () => {
+    expect(detectRedFlagKeywords("rectus_abdominis", ["my blood pressure is fine"]).map((f) => f.id)).not.toContain("non_msk_abdomen");
+    expect(detectRedFlagKeywords("rectus_abdominis", ["there is blood in my stool"]).map((f) => f.id)).toContain("non_msk_abdomen");
+  });
+  it("'bulging' lump → complete_tear", () => {
+    expect(detectRedFlagKeywords("biceps_brachii", ["there's a bulging lump"]).map((f) => f.id)).toContain("complete_tear");
+  });
 });
