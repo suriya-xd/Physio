@@ -48,3 +48,21 @@ export function classifyPoint(p: Vec3, bodyType: BodyType): { targetId: TargetId
   const side: Side = TARGETS[best].sided ? (p[0] >= 0 ? "left" : "right") : "center";
   return { targetId: best, side };
 }
+
+/** Which way the camera faces each muscle from: the side it is best seen on. */
+const FACING: Record<TargetId, "front" | "back" | "side"> = {
+  upper_trapezius: "back", deltoid: "side", pectoralis_major: "front", latissimus_dorsi: "back",
+  erector_spinae: "back", biceps_brachii: "front", triceps_brachii: "back", forearm_flexors: "front",
+  forearm_extensors: "back", rectus_abdominis: "front", obliques: "side", gluteus_maximus: "back",
+  gluteus_medius: "side", hip_flexors: "front", quadriceps: "front", hamstrings: "back",
+  adductors: "front", calf: "back", tibialis_anterior: "front",
+};
+
+/** The camera's azimuth (round the vertical axis) that faces the muscle: 0 is the front, pi the back. */
+export function facingAngle(focus: { targetId: TargetId; side: Side }): number {
+  const facing = FACING[focus.targetId];
+  if (facing === "back") return Math.PI;
+  if (facing === "side" && (focus.side === "left" || focus.side === "right"))
+    return focus.side === "left" ? Math.PI / 2 : -Math.PI / 2; // the model's left is +x
+  return 0;
+}

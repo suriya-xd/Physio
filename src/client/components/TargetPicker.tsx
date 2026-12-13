@@ -14,26 +14,32 @@ export function TargetPicker({ value, onChange }: { value: Value | null; onChang
 
   return (
     <div className="target-picker">
-      <select aria-label="Muscle" value={value?.targetId ?? ""} onChange={(e) => pickTarget(e.target.value as TargetId)}>
-        <option value="" disabled>
-          Choose a muscle…
-        </option>
-        {TARGET_GROUPS.map((g) => (
-          <optgroup key={g.name} label={g.name}>
-            {g.ids.map((id) => (
-              <option key={id} value={id}>
-                {TARGETS[id].label}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
-      {value && sided && (
-        <select aria-label="Side" value={value.side} onChange={(e) => onChange({ targetId: value.targetId, side: e.target.value as Side })}>
-          <option value="left">Left</option>
-          <option value="right">Right</option>
-          <option value="both">Both</option>
+      <div className="field">
+        <label htmlFor="pick-muscle">Muscle</label>
+        <select id="pick-muscle" value={value?.targetId ?? ""} onChange={(e) => pickTarget(e.target.value as TargetId)}>
+          <option value="" disabled>
+            Choose a muscle…
+          </option>
+          {TARGET_GROUPS.map((g) => (
+            <optgroup key={g.name} label={g.name}>
+              {g.ids.map((id) => (
+                <option key={id} value={id}>
+                  {TARGETS[id].label}
+                </option>
+              ))}
+            </optgroup>
+          ))}
         </select>
+      </div>
+      {value && sided && (
+        <div className="field field--side">
+          <label htmlFor="pick-side">Side</label>
+          <select id="pick-side" value={value.side} onChange={(e) => onChange({ targetId: value.targetId, side: e.target.value as Side })}>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+            <option value="both">Both</option>
+          </select>
+        </div>
       )}
     </div>
   );

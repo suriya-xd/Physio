@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { normalizeTransform, classifyPoint } from "../../src/client/scene/geometry";
+import { normalizeTransform, classifyPoint, facingAngle } from "../../src/client/scene/geometry";
 
 // Points are surface points of the bundled MakeHuman models (public/models/*.glb) in normalized space.
 describe("geometry", () => {
@@ -41,5 +41,17 @@ describe("geometry", () => {
   it("returns null on the ankle and far away", () => {
     expect(classifyPoint([0.208, 0.071, -0.048], "male")).toBeNull();
     expect(classifyPoint([2, 2, 2], "male")).toBeNull();
+  });
+});
+
+describe("facingAngle", () => {
+  it("faces the front for front muscles and the back for back muscles", () => {
+    expect(facingAngle({ targetId: "quadriceps", side: "left" })).toBe(0);
+    expect(facingAngle({ targetId: "hamstrings", side: "left" })).toBeCloseTo(Math.PI);
+  });
+  it("turns to the muscle's own side for side muscles, and faces the front for both sides", () => {
+    expect(facingAngle({ targetId: "deltoid", side: "left" })).toBeCloseTo(Math.PI / 2);
+    expect(facingAngle({ targetId: "deltoid", side: "right" })).toBeCloseTo(-Math.PI / 2);
+    expect(facingAngle({ targetId: "obliques", side: "both" })).toBe(0);
   });
 });

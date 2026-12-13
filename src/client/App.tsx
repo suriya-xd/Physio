@@ -28,23 +28,34 @@ export function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>PhysioGuide</h1>
+        <h1 className="brand">
+          <span className="brand__mark" aria-hidden="true" />
+          PhysioGuide
+        </h1>
         <BodyTypeToggle value={bodyType} onChange={setBodyType} />
       </header>
       <main className="app-main">
         <section className="viewer" aria-label="3D body">
-          <BodyViewer bodyType={bodyType} marker={marker} onPick={pick} debugAnchors={debugAnchors} />
+          <BodyViewer
+            bodyType={bodyType}
+            marker={marker}
+            focus={selection ? { targetId: selection.targetId, side: selection.side } : null}
+            onPick={pick}
+            debugAnchors={debugAnchors}
+          />
         </section>
         <section className="panel">
           {selection ? (
             <>
               {hint}
               {picker}
-              <ChatPanel consult={consult} />
+              <div className="swap-in" key={`${selection.targetId}:${selection.side}`}>
+                <ChatPanel consult={consult} />
+              </div>
             </>
           ) : (
             <>
-              <p className="prompt">Tap the muscle where you feel pain, or choose it from the list.</p>
+              <h2 className="prompt">Tap the muscle where you feel pain, or choose it from the list.</h2>
               {picker}
               {hint}
             </>

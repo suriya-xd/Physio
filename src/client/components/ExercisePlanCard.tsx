@@ -10,11 +10,11 @@ function dosage(e: PrescribedExercise): string {
 export function ExercisePlanCard({ plan }: { plan: ExercisePlan }) {
   return (
     <section className="plan-card" aria-label="Exercise plan">
-      <p>{plan.summary}</p>
-      <ol>
+      <p className="plan-summary">{plan.summary}</p>
+      <ol className="plan-list">
         {plan.exercises.map((e) => (
-          <li key={e.exerciseId}>
-            <h4>{e.name}</h4>
+          <li key={e.exerciseId} className="exercise">
+            <h3>{e.name}</h3>
             <p className="dosage">{dosage(e)}</p>
             <ol type="a">
               {e.instructions.map((s, i) => (
@@ -26,8 +26,8 @@ export function ExercisePlanCard({ plan }: { plan: ExercisePlan }) {
         ))}
       </ol>
       {plan.stopIf.length > 0 && (
-        <div>
-          <h4>Stop if</h4>
+        <div className="plan-note plan-note--stop">
+          <h3>Stop if</h3>
           <ul>
             {plan.stopIf.map((s, i) => (
               <li key={i}>{s}</li>
@@ -36,8 +36,8 @@ export function ExercisePlanCard({ plan }: { plan: ExercisePlan }) {
         </div>
       )}
       {plan.cautions.length > 0 && (
-        <div>
-          <h4>Cautions</h4>
+        <div className="plan-note">
+          <h3>Cautions</h3>
           <ul>
             {plan.cautions.map((s, i) => (
               <li key={i}>{s}</li>
